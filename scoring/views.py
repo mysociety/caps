@@ -1805,8 +1805,11 @@ class NationListView(TemplateView):
 
         nations = defaults.get_config("nations", self.request.year.year)
         for nation in nations:
-            average = country_averages[nation["name"]]
-            nation["statistic_value"] = f"{average}%"
+            average = country_averages.get(nation["name"])
+            value = "n/a"
+            if average:
+                value = f"{average}%"
+            nation["statistic_value"] = value
         context["nations"] = nations
 
         context["page_title"] = "Nations"
