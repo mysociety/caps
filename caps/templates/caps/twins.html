@@ -433,6 +433,25 @@
       {% endfor %}
     </div>
 
+{% elif council %}
+
+    <p class="h5">
+        <a href="{% url 'twins' %}" class="d-inline-flex align-items-center">
+            {% include 'caps/icons/chevron-left.html' with classes='mr-1' role='presentation' %}
+            Find your council climate twin
+        </a>
+    </p>
+    <h1>{{ council.name }}</h1>
+
+    <div class="row">
+        <div class="col-sm-12 mt-4 mt-lg-5 d-flex flex-column">
+            <div class="card ceuk-card flex-grow-1">
+                <div class="card-body">
+                    <p>We don't have a twin for your council</p>
+                </div>
+            </div>
+        </div>
+    </div>
 {% else %}
 
     <div class="card ceuk-card ceuk-card--purple {% if councils %}ceuk-card--muted{% else %}ceuk-card--emphasised twins-header{% endif %}">

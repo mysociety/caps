@@ -664,11 +664,10 @@ class TwinsView(BaseLocationResultsView):
                     context["twin"] = twin
 
             # check not unbound
-            assert "twin" in context, "Council has no twin"
+            if "twin" in context:
+                context["related_council_groups"] = related_councils
 
-            context["related_council_groups"] = related_councils
-
-            context["page_title"] = "{}’s climate twin".format(council.name)
+                context["page_title"] = "{}’s climate twin".format(council.name)
         else:
             context["page_title"] = "Find your council climate twin"
 
