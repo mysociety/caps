@@ -8,6 +8,14 @@ cd "$(dirname $BASH_SOURCE)"/..
 SOLR_CONF=/opt/solr/server/solr/caps/conf
 RELOAD="0"
 
+# parseContext.xml (used by solrconfig.xml, so needs to be in place first)
+if ! diff conf/parseContext.xml ${SOLR_CONF}/parseContext.xml >/dev/null 2>&1; then
+    echo "Solr: Updating parseContext.xml..."
+    cp conf/parseContext.xml ${SOLR_CONF}/parseContext.xml
+    chown solr:solr ${SOLR_CONF}/parseContext.xml
+    RELOAD="1"
+fi
+
 # solrconfig.xml
 if ! diff conf/solrconfig.xml ${SOLR_CONF}/solrconfig.xml >/dev/null 2>&1; then
     echo "Solr: Updating solrconfig.xml..."

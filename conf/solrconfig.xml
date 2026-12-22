@@ -878,6 +878,8 @@
   <requestHandler name="/update/extract"
                   startup="lazy"
                   class="solr.extraction.ExtractingRequestHandler" >
+    <!-- extraction fails if this file is missing from the conf directory -->
+    <str name="parseContext.config">parseContext.xml</str>
     <lst name="defaults">
       <str name="lowernames">true</str>
       <str name="fmap.meta">ignored_</str>

@@ -1,0 +1,5 @@
+<entries>
+  <entry class="org.apache.tika.parser.pdf.PDFParserConfig" impl="org.apache.tika.parser.pdf.PDFParserConfig">
+    <property name="extractAcroFormContent" value="false"/>
+  </entry>
+</entries>
