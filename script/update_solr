@@ -9,7 +9,7 @@ SOLR_CONF=/opt/solr/server/solr/caps/conf
 RELOAD="0"
 
 # solrconfig.xml
-if [ ! diff conf/solrconfig.xml ${SOLR_CONF}/solrconfig.xml >/dev/null 2>&1 ]; then
+if ! diff conf/solrconfig.xml ${SOLR_CONF}/solrconfig.xml >/dev/null 2>&1; then
     echo "Solr: Updating solrconfig.xml..."
     cp conf/solrconfig.xml ${SOLR_CONF}/solrconfig.xml
     chown solr:solr ${SOLR_CONF}/solrconfig.xml
@@ -17,7 +17,7 @@ if [ ! diff conf/solrconfig.xml ${SOLR_CONF}/solrconfig.xml >/dev/null 2>&1 ]; t
 fi
 
 # schema.xml
-if [ ! diff conf/schema.xml ${SOLR_CONF}/schema.xml >/dev/null 2>&1 ]; then
+if ! diff conf/schema.xml ${SOLR_CONF}/schema.xml >/dev/null 2>&1; then
     echo "Solr: Updating schema.xml..."
     cp conf/schema.xml ${SOLR_CONF}/schema.xml
     chown solr:solr ${SOLR_CONF}/schema.xml
