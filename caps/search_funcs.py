@@ -147,7 +147,7 @@ def get_semantic_query(
             obj.has_common_word = x.has_common_word
             return obj
 
-    query_parts = Q(text__iexact=Exact(q_lower))
+    query_parts = Q(text__iexact=Exact(q_lower, clean=True))
     for keyword in triggered_keywords:
         # get grouped terms
         keyword_terms = grouped_related_terms.get(keyword.id, [])
@@ -173,7 +173,7 @@ def get_semantic_query(
         # construct the query
         for term in related_terms:
             alt_text = q_lower.replace(keyword.keyphrase, term.keyphrase)
-            query_parts |= Q(text__iexact=Exact(alt_text))
+            query_parts |= Q(text__iexact=Exact(alt_text, clean=True))
         # run the query
         sqs = SearchQuerySet().filter(query_parts)
     # if given a specific set of documents limit to that

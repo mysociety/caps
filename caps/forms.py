@@ -92,7 +92,7 @@ class HighlightedSearchForm(SearchForm):
             if match_method == HighlightedSearchForm.MATCH_EXACT:
                 # for 'exact match' use the text_exact field in solr which doesn't stem
                 query = self.cleaned_data["q"]
-                sqs = SearchQuerySet().filter(text=Exact(query))
+                sqs = SearchQuerySet().filter(text=Exact(query, clean=True))
                 if self.load_all:
                     sqs = sqs.load_all()
 
