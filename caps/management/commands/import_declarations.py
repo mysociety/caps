@@ -15,7 +15,6 @@ from caps.import_utils import (
     replace_csv_headers,
 )
 
-
 good_data = False
 
 

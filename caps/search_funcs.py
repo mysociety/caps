@@ -14,7 +14,6 @@ from haystack.query import SearchQuerySet
 
 from caps.models import KeyPhrase, KeyPhrasePairWise
 
-
 highlighter_config = {
     "hl.simple.pre": "<mark>",
     "hl.simple.post": "</mark>",

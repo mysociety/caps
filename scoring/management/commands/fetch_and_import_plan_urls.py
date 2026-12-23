@@ -11,7 +11,6 @@ from caps.import_utils import get_google_sheet_as_csv
 
 from scoring.models import PlanScore, PlanScoreDocument
 
-
 SCORED_PLANS_CSV = os.path.join(settings.DATA_DIR, "scored_plans.csv")
 
 

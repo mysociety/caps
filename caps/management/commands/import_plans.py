@@ -369,7 +369,7 @@ class Command(BaseCommand):
         ).count()
 
     def get_plan_defaults_from_row(self, row):
-        (start_year, end_year) = PlanDocument.start_and_end_year_from_time_period(
+        start_year, end_year = PlanDocument.start_and_end_year_from_time_period(
             row["time_period"]
         )
         defaults = {
